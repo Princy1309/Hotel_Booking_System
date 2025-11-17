@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Admin - Rooms</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex bg-gray-100">
+
+  <!-- Sidebar -->
+  <aside class="w-64 h-screen bg-indigo-900 text-white p-6 space-y-6">
+    <h2 class="text-2xl font-bold">Admin Panel</h2>
+    <nav class="space-y-3">
+      <a href="/admin/dashboard" class="block hover:text-indigo-300">Dashboard</a>
+      <a href="/users" class="block hover:text-indigo-300">Users</a>
+      <a href="/bookings" class="block hover:text-indigo-300">Bookings</a>
+      <a href="/payments" class="block hover:text-indigo-300">Payments</a>
+      <a href="/admin/hotels" class="block hover:text-indigo-300">Hotels</a>
+      <a href="/" class="block hover:text-red-400">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 p-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex items-start justify-between mb-6">
+        <div>
+          <h1 class="text-2xl font-semibold" th:text="${hotel.name}">Hotel Name</h1>
+          <p class="text-sm text-gray-600" th:text="${hotel.city}">City</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a th:href="@{/admin/rooms/hotel/{id}/new(id=${hotel.id})}" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Add Room</a>
+          <a href="/admin/hotels" class="px-4 py-2 border rounded hover:bg-gray-50">Back to Hotels</a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow overflow-hidden">
+        <table class="min-w-full divide-y">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-500">#</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-500">Room</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-500">Type</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-500">Capacity</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-500">Price</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-500">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y">
+            <tr th:each="room,iterStat : ${rooms}">
+              <td class="px-4 py-4 text-sm text-gray-700" th:text="${iterStat.count}">1</td>
+              <td class="px-4 py-4 text-sm text-gray-700" th:text="${room.roomNumber}">101</td>
+              <td class="px-4 py-4 text-sm text-gray-700" th:text="${room.type}">Deluxe</td>
+              <td class="px-4 py-4 text-sm text-gray-700" th:text="${room.capacity}">2</td>
+              <td class="px-4 py-4 text-sm text-gray-700">₹ <span th:text="${room.pricePerNight}">1500.00</span></td>
+              <td class="px-4 py-4 text-sm text-gray-700">
+                <a th:href="@{/admin/rooms/hotel/{hotelId}/edit(hotelId=${hotel.id}, id=${room.id})}" class="text-indigo-600 hover:underline mr-3">Edit</a>
+
+                <form th:action="@{'/admin/rooms/delete/' + ${room.id}}" method="post" style="display:inline">
+                  <button type="submit" class="text-red-600 hover:underline" onclick="return confirm('Delete room?')">Delete</button>
+                </form>
+              </td>
+            </tr>
+            <tr th:if="${rooms.size() == 0}">
+              <td colspan="6" class="px-4 py-6 text-center text-gray-500">No rooms available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

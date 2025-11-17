@@ -1,0 +1,52 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Search Hotels</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+  <!-- Sidebar -->
+  <aside class="w-64 h-screen bg-indigo-900 text-white p-6 space-y-6">
+    <h2 class="text-2xl font-bold">User Panel</h2>
+    <nav class="space-y-3">
+      <a href="/user/dashboard" class="block hover:text-indigo-300">Dashboard</a>
+      <a href="/bookings/my" class="block hover:text-indigo-300">My Bookings</a>
+      <a href="/user/profile" class="block hover:text-indigo-300">Profile</a>
+      <a href="/search" class="block font-semibold hover:text-indigo-300">Search Hotels</a>
+      <a href="/logout" class="block hover:text-red-400">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 p-6">
+    <div class="max-w-3xl mx-auto bg-white p-6 rounded shadow">
+      <div class="flex justify-between items-center mb-4">
+        <h1 class="text-2xl font-bold">Search Hotels</h1>
+      </div>
+
+      <form action="/search/results" method="get" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">City</label>
+          <input name="city" required class="w-full border p-2 rounded mt-1"/>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Check-in</label>
+            <input name="checkIn" type="date" required class="w-full border p-2 rounded mt-1"/>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Check-out</label>
+            <input name="checkOut" type="date" required class="w-full border p-2 rounded mt-1"/>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded">Search</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

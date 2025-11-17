@@ -1,0 +1,34 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Admin - Payment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex">
+  <aside class="w-64 h-screen bg-indigo-900 text-white p-6 space-y-6">
+    <h2 class="text-2xl font-bold">Admin Panel</h2>
+    <nav class="space-y-3">
+      <a href="/admin/dashboard" class="block hover:text-indigo-300">Dashboard</a>
+      <a href="/users" class="block hover:text-indigo-300">Users</a>
+      <a href="/bookings" class="block hover:text-indigo-300">Bookings</a>
+      <a href="/payments" class="block hover:text-indigo-300">Payments</a>
+      <a href="/admin/hotels" class="block hover:text-indigo-300">Hotels</a>
+      <a href="/" class="block hover:text-red-400">Logout</a>
+    </nav>
+  </aside>
+  <main class="flex-1 p-6">
+    <h1 class="text-2xl font-semibold mb-4">Payment Details</h1>
+
+    <div class="bg-white p-6 rounded shadow">
+      <p><strong>Payment ID:</strong> <span th:text="${payment.id}"></span></p>
+      <p><strong>Booking ID:</strong> <span th:text="${payment.booking.id}"></span></p>
+      <p><strong>Amount:</strong> ₹ <span th:text="${payment.amount}"></span></p>
+      <p><strong>Status:</strong> <span th:text="${payment.status}"></span></p>
+      <p><strong>Transaction:</strong> <span th:text="${payment.transactionId}"></span></p>
+      <p><strong>Created:</strong> <span th:text="${payment.createdAt}"></span></p>
+      <a href="/payments" class="mt-4 inline-block bg-indigo-600 text-white px-3 py-1 rounded">Back</a>
+    </div>
+  </main>
+</body>
+</html>

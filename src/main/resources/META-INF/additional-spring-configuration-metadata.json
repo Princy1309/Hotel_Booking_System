@@ -1,0 +1,19 @@
+{
+  "properties": [
+    {
+      "name": "payment.provider",
+      "type": "java.lang.String",
+      "description": "A description for 'payment.provider'"
+    },
+    {
+      "name": "razorpay.key",
+      "type": "java.lang.String",
+      "description": "Your Razorpay API key"
+    },
+    {
+      "name": "razorpay.secret",
+      "type": "java.lang.String",
+      "description": "Your Razorpay API secret"
+    }
+  ]
+}

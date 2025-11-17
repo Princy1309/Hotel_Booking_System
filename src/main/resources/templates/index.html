@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Hotel Booking System - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+  <header class="bg-white shadow">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold">Hotel Booking System</h1>
+      <nav class="space-x-3">
+        <a href="/" class="text-slate-700 hover:text-slate-900">Home</a>
+        <a th:href="@{/login}" class="text-slate-700 hover:text-slate-900">Login</a>
+        <a th:href="@{/register}" class="text-slate-700 hover:text-slate-900">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-12">
+    <div class="grid gap-8 md:grid-cols-2 items-center">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">
+          Explore top hotels. Book instantly. Enjoy the finest hospitality.
+        </h2>
+        <p class="text-slate-600 mb-6">
+          Sign up to start booking or login to manage your reservations anytime.
+        </p>
+        <div class="flex gap-3">
+          <a th:href="@{/register}"
+            class="inline-block bg-green-600 text-white px-5 py-3 rounded-lg shadow hover:bg-green-700">Register</a>
+          <a th:href="@{/login}"
+            class="inline-block border border-slate-200 px-5 py-3 rounded-lg hover:bg-slate-50">Login</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>

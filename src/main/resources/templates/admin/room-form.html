@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Admin - Room Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex bg-gray-100">
+
+  <!-- Sidebar -->
+  <aside class="w-64 h-screen bg-indigo-900 text-white p-6 space-y-6">
+    <h2 class="text-2xl font-bold">Admin Panel</h2>
+    <nav class="space-y-3">
+      <a href="/admin/dashboard" class="block hover:text-indigo-300">Dashboard</a>
+      <a href="/users" class="block hover:text-indigo-300">Users</a>
+      <a href="/bookings" class="block hover:text-indigo-300">Bookings</a>
+      <a href="/payments" class="block hover:text-indigo-300">Payments</a>
+      <a href="/admin/hotels" class="block hover:text-indigo-300">Hotels</a>
+      <a href="/" class="block hover:text-red-400">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 p-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-semibold" th:text="${room.id} != null ? 'Edit Room' : 'New Room'">New Room</h1>
+        <a th:href="@{/admin/rooms/hotel/{id}(id=${hotel.id})}" class="inline-flex items-center gap-2 px-3 py-2 border rounded hover:bg-white/10">
+          ← Back to Rooms
+        </a>
+      </div>
+
+      <div class="bg-white rounded-lg shadow p-6">
+        <form th:action="@{/admin/rooms/save}" th:object="${room}" method="post" class="space-y-5">
+          <!-- ensure hotel id & room id are sent -->
+          <input type="hidden" th:field="*{hotel.id}"/>
+          <input type="hidden" th:field="*{id}"/>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Hotel</label>
+            <input th:value="${hotel.name}" disabled class="mt-1 w-full border rounded-md p-3 bg-gray-50"/>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Room Number <span class="text-red-500">*</span></label>
+            <input th:field="*{roomNumber}" required class="mt-1 w-full border rounded-md p-3" placeholder="101"/>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Type</label>
+              <input th:field="*{type}" class="mt-1 w-full border rounded-md p-3" placeholder="Deluxe"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Capacity</label>
+              <input type="number" th:field="*{capacity}" class="mt-1 w-full border rounded-md p-3" placeholder="2"/>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">Price / Night</label>
+              <input type="number" step="0.01" th:field="*{pricePerNight}" class="mt-1 w-full border rounded-md p-3" placeholder="1500.00"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Description</label>
+            <textarea th:field="*{description}" rows="3" class="mt-1 w-full border rounded-md p-3" placeholder="Optional details"></textarea>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button type="submit" class="inline-flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+              Save Room
+            </button>
+            <a th:href="@{/admin/rooms/hotel/{id}(id=${hotel.id})}" class="inline-flex items-center px-4 py-2 border rounded hover:bg-gray-50">Cancel</a>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

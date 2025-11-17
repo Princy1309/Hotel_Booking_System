@@ -1,0 +1,53 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Admin - Bookings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex">
+  <aside class="w-64 h-screen bg-indigo-900 text-white p-6 space-y-6">
+    <h2 class="text-2xl font-bold">Admin Panel</h2>
+    <nav class="space-y-3">
+      <a href="/admin/dashboard" class="block hover:text-indigo-300">Dashboard</a>
+      <a href="/users" class="block hover:text-indigo-300">Users</a>
+      <a href="/bookings" class="block hover:text-indigo-300">Bookings</a>
+      <a href="/payments" class="block hover:text-indigo-300">Payments</a>
+      <a href="/admin/hotels" class="block hover:text-indigo-300">Hotels</a>
+      <a href="/" class="block hover:text-red-400">Logout</a>
+    </nav>
+  </aside>
+  <main class="flex-1 p-6">
+    <h1 class="text-2xl font-semibold mb-4">All Bookings</h1>
+
+    <table class="min-w-full bg-white shadow rounded">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="p-3 text-left">#</th>
+          <th class="p-3 text-left">User</th>
+          <th class="p-3 text-left">Hotel / Room</th>
+          <th class="p-3 text-left">Dates</th>
+          <th class="p-3 text-left">Status</th>
+          <th class="p-3 text-left">Amount</th>
+          <th class="p-3 text-left">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="b,stat : ${bookings}" class="border-t">
+          <td class="p-3" th:text="${stat.count}">1</td>
+          <td class="p-3" th:text="${b.user.email}">user@example.com</td>
+          <td class="p-3" th:text="${b.room.hotel.name + ' / ' + b.room.roomNumber}">Hotel / 101</td>
+          <td class="p-3" th:text="${b.checkIn + ' to ' + b.checkOut}">2025-12-01 to 2025-12-03</td>
+          <td class="p-3" th:text="${b.status}">PENDING</td>
+          <td class="p-3" th:text="${b.totalAmount}">3000.00</td>
+          <td class="p-3">
+            <form th:action="@{'/admin/bookings/cancel/' + ${b.id}}" method="post" style="display:inline">
+              <button type="submit" class="text-red-600" th:if="${b.status.name() != 'CANCELLED'}">Cancel</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

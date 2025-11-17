@@ -1,0 +1,52 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Admin - Payments</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen flex">
+  <aside class="w-64 h-screen bg-indigo-900 text-white p-6 space-y-6">
+    <h2 class="text-2xl font-bold">Admin Panel</h2>
+    <nav class="space-y-3">
+      <a href="/admin/dashboard" class="block hover:text-indigo-300">Dashboard</a>
+      <a href="/users" class="block hover:text-indigo-300">Users</a>
+      <a href="/bookings" class="block hover:text-indigo-300">Bookings</a>
+      <a href="/payments" class="block hover:text-indigo-300">Payments</a>
+      <a href="/admin/hotels" class="block hover:text-indigo-300">Hotels</a>
+      <a href="/" class="block hover:text-red-400">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="flex-1 p-6">
+    <h1 class="text-2xl font-semibold mb-4">Payments</h1>
+
+    <table class="min-w-full bg-white shadow rounded">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="p-3 text-left">#</th>
+          <th class="p-3 text-left">Booking</th>
+          <th class="p-3 text-left">Amount</th>
+          <th class="p-3 text-left">Status</th>
+          <th class="p-3 text-left">Transaction Id</th>
+          <th class="p-3 text-left">Created At</th>
+          <th class="p-3 text-left">View</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="p,stat : ${payments}" class="border-t">
+          <td class="p-3" th:text="${stat.count}">1</td>
+          <td class="p-3" th:text="${p.booking.id}">1</td>
+          <td class="p-3" th:text="${p.amount}">3000.00</td>
+          <td class="p-3" th:text="${p.status}">SUCCESS</td>
+          <td class="p-3" th:text="${p.transactionId}">TXN123</td>
+          <td class="p-3" th:text="${p.createdAt}">2025-11-16T22:00</td>
+          <td class="p-3">
+            <a th:href="@{'/payments/' + ${p.id}}" class="text-indigo-600">View</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

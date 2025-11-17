@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Result</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+  <aside class="w-64 h-screen bg-indigo-900 text-white p-6 space-y-6">
+    <h2 class="text-2xl font-bold">User Panel</h2>
+    <nav class="space-y-3">
+      <a href="/user/dashboard" class="block hover:text-indigo-300">Dashboard</a>
+      <a href="/bookings/my" class="block hover:text-indigo-300">My Bookings</a>
+      <a href="/user/profile" class="block hover:text-indigo-300">Profile</a>
+      <a href="/search" class="block hover:text-indigo-300">Search Hotels</a>
+      <a href="/logout" class="block hover:text-red-400">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="flex-1 p-6">
+    <div class="max-w-xl mx-auto">
+      <div class="bg-white p-6 rounded shadow">
+        <div th:if="${error}">
+          <h2 class="text-red-600 text-xl font-bold mb-2">Payment Error</h2>
+          <p th:text="${error}"></p>
+        </div>
+
+        <div th:if="${payment}">
+          <h2 class="text-green-600 text-2xl font-bold mb-4">Payment Successful</h2>
+          <p><strong>Transaction ID:</strong> <span th:text="${payment.transactionId}"></span></p>
+          <p><strong>Amount:</strong> ₹ <span th:text="${payment.amount}"></span></p>
+          <p><strong>Booking ID:</strong> <span th:text="${payment.booking.id}"></span></p>
+
+          <div class="mt-4">
+            <a href="/bookings/my" class="inline-block bg-indigo-600 text-white px-4 py-2 rounded">View My Bookings</a>
+          </div>
+        </div>
+
+        <div th:if="${success != null}">
+          <h2 th:text="${success} ? 'Payment Confirmed' : 'Payment Failed'" class="text-2xl font-bold mb-2"></h2>
+          <p th:text="${message}"></p>
+          <div class="mt-4">
+            <a href="/bookings/my" class="inline-block bg-indigo-600 text-white px-4 py-2 rounded">View My Bookings</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

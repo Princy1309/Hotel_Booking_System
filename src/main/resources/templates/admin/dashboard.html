@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex">
+  <!-- Sidebar -->
+  <aside class="w-64 h-screen bg-indigo-900 text-white p-6 space-y-6">
+    <h2 class="text-2xl font-bold">Admin Panel</h2>
+    <nav class="space-y-3">
+      <a href="/admin/dashboard" class="block hover:text-indigo-300">Dashboard</a>
+      <a href="/users" class="block hover:text-indigo-300">Users</a>
+      <a href="/bookings" class="block hover:text-indigo-300">Bookings</a>
+      <a href="/payments" class="block hover:text-indigo-300">Payments</a>
+      <a href="/admin/hotels" class="block hover:text-indigo-300">Hotels</a>
+      <a href="/" class="block hover:text-red-400">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 p-6">
+    <h1 class="text-3xl font-semibold mb-6">Dashboard Overview</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded shadow">
+        <h2 class="text-gray-500 text-sm">Total Users</h2>
+        <p class="text-3xl font-semibold" th:text="${users}">0</p>
+      </div>
+
+      <div class="bg-white p-6 rounded shadow">
+        <h2 class="text-gray-500 text-sm">Total Hotels</h2>
+        <p class="text-3xl font-semibold" th:text="${hotels}">0</p>
+      </div>
+
+      <div class="bg-white p-6 rounded shadow">
+        <h2 class="text-gray-500 text-sm">Total Bookings</h2>
+        <p class="text-3xl font-semibold" th:text="${bookings}">0</p>
+      </div>
+
+      <div class="bg-white p-6 rounded shadow">
+        <h2 class="text-gray-500 text-sm">Payment Records</h2>
+        <p class="text-3xl font-semibold" th:text="${payments}">0</p>
+      </div>
+
+      <div class="bg-white p-6 rounded shadow col-span-2">
+        <h2 class="text-gray-500 text-sm">Total Revenue</h2>
+        <p class="text-3xl font-semibold text-green-600">₹ <span th:text="${revenue}">0</span></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

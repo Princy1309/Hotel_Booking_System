@@ -1,0 +1,38 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>My Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-6">
+  <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+    
+    <div class="col-span-2 bg-white p-6 rounded shadow">
+      <h1 class="text-2xl mb-4">My Profile</h1>
+
+      <div th:if="${success}" class="mb-3 text-green-600" th:text="${success}">Saved</div>
+
+      <form method="post" th:action="@{/user/profile}">
+        <div class="mb-3">
+          <label class="block text-sm">Name</label>
+          <input name="name" th:value="${user.name}" class="w-full border p-2 rounded"/>
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm">Email (read-only)</label>
+          <input th:value="${user.email}" disabled class="w-full border p-2 rounded bg-gray-100"/>
+        </div>
+        <div class="mb-3">
+          <label class="block text-sm">Phone</label>
+          <input name="phone" th:value="${user.phone}" class="w-full border p-2 rounded"/>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded">Save</button>
+          <a href="/user/dashboard" class="px-4 py-2 border rounded">Back</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

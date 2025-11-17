@@ -1,0 +1,59 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Confirm Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+  <!-- Sidebar -->
+  <aside class="w-64 h-screen bg-indigo-900 text-white p-6 space-y-6">
+    <h2 class="text-2xl font-bold">User Panel</h2>
+    <nav class="space-y-3">
+      <a href="/user/dashboard" class="block hover:text-indigo-300">Dashboard</a>
+      <a href="/bookings/my" class="block hover:text-indigo-300">My Bookings</a>
+      <a href="/user/profile" class="block hover:text-indigo-300">Profile</a>
+      <a href="/search" class="block hover:text-indigo-300">Search Hotels</a>
+      <a href="/logout" class="block hover:text-red-400">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 p-6">
+    <div class="max-w-2xl mx-auto bg-white p-6 rounded shadow">
+      <div class="flex justify-between items-center mb-4">
+        <h1 class="text-2xl font-bold">Confirm Booking</h1>
+        <a th:href="@{/search}" class="text-indigo-600">Back to Search</a>
+      </div>
+
+      <div th:if="${error}" class="mb-4 text-red-600" th:text="${error}"></div>
+
+      <div class="border p-4 rounded mb-4" th:if="${room != null}">
+        <p class="mb-1"><strong>Room:</strong> <span th:text="${room.roomNumber} + ' - ' + ${room.type}">101 - Deluxe</span></p>
+        <p class="mb-1"><strong>Hotel:</strong> <span th:text="${room.hotel != null ? room.hotel.name : ''}">Hotel Name</span></p>
+        <p class="mb-1"><strong>Check-in:</strong> <span th:text="${checkIn}"/></p>
+        <p class="mb-1"><strong>Check-out:</strong> <span th:text="${checkOut}"/></p>
+        <p class="mb-1"><strong>Price/night:</strong> ₹ <span th:text="${room.pricePerNight}"/></p>
+        <p class="mb-1"><strong>Nights:</strong> <span th:text="${nights}"/></p>
+        <p class="mb-1"><strong>Total:</strong> ₹ <span th:text="${total}"/></p>
+      </div>
+
+      <form th:action="@{/bookings/create}" method="post" th:if="${room != null}">
+        <input type="hidden" name="roomId" th:value="${room.id}"/>
+        <input type="hidden" name="checkIn" th:value="${checkIn}"/>
+        <input type="hidden" name="checkOut" th:value="${checkOut}"/>
+
+        <div class="flex gap-3">
+          <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded">Proceed to Payment</button>
+          <a th:href="@{/search}" class="px-4 py-2 border rounded">Cancel</a>
+        </div>
+      </form>
+
+      <div th:if="${room == null}" class="text-gray-600">
+        <p>Room details not available.</p>
+        <a th:href="@{/search}" class="text-indigo-600">Back to search</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

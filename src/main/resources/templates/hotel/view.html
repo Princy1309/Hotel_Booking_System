@@ -1,0 +1,66 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title th:text="${hotel.name}">Hotel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+  <!-- Sidebar -->
+  <aside class="w-64 h-screen bg-indigo-900 text-white p-6 space-y-6">
+    <h2 class="text-2xl font-bold">User Panel</h2>
+    <nav class="space-y-3">
+      <a href="/user/dashboard" class="block hover:text-indigo-300">Dashboard</a>
+      <a href="/bookings/my" class="block hover:text-indigo-300">My Bookings</a>
+      <a href="/user/profile" class="block hover:text-indigo-300">Profile</a>
+      <a href="/search" class="block font-semibold hover:text-indigo-300">Search Hotels</a>
+      <a href="/logout" class="block hover:text-red-400">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="flex-1 p-6">
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-2xl font-bold" th:text="${hotel.name}">Hotel Name</h1>
+          <p class="text-sm text-gray-600" th:text="${hotel.address}">Address</p>
+        </div>
+        <div>
+          <a th:href="@{/search}" class="text-indigo-600">Back to search</a>
+        </div>
+      </div>
+
+      <p class="mt-4 text-gray-700" th:text="${hotel.description}">Description</p>
+
+      <div class="mt-6">
+        <h2 class="text-xl font-semibold">Rooms</h2>
+        <p th:if="${checkIn != null and checkOut != null}" class="text-sm text-gray-500 mt-1">
+          Showing availability for <span th:text="${checkIn}"/> to <span th:text="${checkOut}"/>.
+        </p>
+
+        <div class="mt-4 space-y-3">
+          <div th:if="${rooms.size() == 0}" class="p-4 bg-gray-50 rounded">
+            <p class="text-sm text-gray-600">No rooms available for selected dates.</p>
+          </div>
+
+          <div th:each="room : ${rooms}" class="flex justify-between items-center p-3 border rounded">
+            <div>
+              <div class="font-semibold" th:text="${room.roomNumber} + ' - ' + ${room.type}">101 - Deluxe</div>
+              <div class="text-sm text-gray-600">Capacity: <span th:text="${room.capacity}">2</span></div>
+              <div class="mt-1">Price: ₹ <span th:text="${room.pricePerNight}">1500.00</span> / night</div>
+            </div>
+
+            <div>
+              <a th:if="${checkIn != null and checkOut != null}"
+                 th:href="@{/bookings/new(roomId=${room.id}, checkIn=${checkIn}, checkOut=${checkOut})}"
+                 class="bg-indigo-600 text-white px-3 py-1 rounded">Book</a>
+              <a th:if="${checkIn == null or checkOut == null}" th:href="@{/search}" class="px-3 py-1 border rounded">Search dates</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
